@@ -2,13 +2,12 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-rebrand-the-existing-site-from-fun-zone-to-a-fake-hack-hackathon-style-parody-theme-by-updating-user-facing-copy-titles-headings-taglines-descriptions-across-the-home-message-wall-about-pages-navigation-and-footer-while-keeping-the-existing-page-structure-and-functionality-intact",
-      "featureTitle": "Rebrand the existing site from “Fun Zone” to a “Fake Hack” (hackathon-style parody) theme by updating user-facing copy (titles, headings, taglines, descriptions) across the Home, Message Wall, About pages, navigation, and footer while keeping the existing page structure and functionality intact.",
+      "featureId": "feature-rebrand-all-user-facing-copy-across-the-home-wall-about-pages-site-navigation-footer-and-document-title-from-the-fake-hack-parody-hacker-theme-to-a-professional-tender-business-website-theme-while-keeping-the-existing-page-ids-and-routing-logic-unchanged-home-wall-about",
+      "featureTitle": "Rebrand all user-facing copy across the Home, Wall, About pages, site navigation, footer, and document title from the “Fake Hack” parody/hacker theme to a professional “tender business” website theme, while keeping the existing page IDs and routing logic unchanged (home/wall/about).",
       "files": [
         "frontend/index.html",
         "frontend/src/components/layout/SiteLayout.tsx",
         "frontend/src/components/layout/SiteNav.tsx",
-        "frontend/src/components/message-wall/MessageForm.tsx",
         "frontend/src/pages/AboutPage.tsx",
         "frontend/src/pages/HomePage.tsx",
         "frontend/src/pages/MessageWallPage.tsx"
@@ -21,14 +20,17 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-7"
+        "REQ-12"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-update-the-home-page-content-to-feel-like-a-playful-fake-hackathon-landing-page-e-g-fake-hack-welcome-playful-fake-challenges-track-blurbs-and-a-call-to-action-to-post-on-the-wall-while-retaining-the-existing-interactive-widgets-section-and-layout-responsiveness",
-      "featureTitle": "Update the Home page content to feel like a playful fake hackathon landing page (e.g., “Fake Hack” welcome, playful fake challenges/track blurbs, and a call-to-action to post on the wall) while retaining the existing interactive widgets section and layout responsiveness.",
+      "featureId": "feature-update-the-home-page-content-to-function-as-a-tender-business-landing-page-include-a-clear-business-name-a-short-value-proposition-a-concise-list-of-services-tendering-bidding-support-and-a-call-to-action-that-points-users-to-the-wall-page-as-a-guestbook-inquiries-page-keep-the-existing-overall-layout-responsiveness-and-the-interactive-widgets-section-but-adjust-widget-headings-descriptions-to-fit-the-tender-business-tone",
+      "featureTitle": "Update the Home page content to function as a tender business landing page: include a clear business name, a short value proposition, a concise list of services (tendering/bidding support), and a call-to-action that points users to the Wall page as a “Guestbook / Inquiries” page; keep the existing overall layout responsiveness and the interactive widgets section, but adjust widget headings/descriptions to fit the tender business tone.",
       "files": [
+        "frontend/src/components/widgets/DelightButton.tsx",
+        "frontend/src/components/widgets/MiniChallenge.tsx",
+        "frontend/src/components/widgets/RandomCard.tsx",
         "frontend/src/pages/HomePage.tsx"
       ],
       "components": [
@@ -39,13 +41,32 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-8"
+        "REQ-13"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-update-the-about-page-to-describe-what-fake-hack-is-a-playful-fictional-hackathon-style-site-and-add-a-clear-user-facing-disclaimer-that-it-is-for-fun-creativity-and-not-for-real-hacking-or-harmful-activity",
-      "featureTitle": "Update the About page to describe what “Fake Hack” is (a playful, fictional hackathon-style site), and add a clear, user-facing disclaimer that it is for fun/creativity and not for real hacking or harmful activity.",
+      "featureId": "feature-rework-the-wall-page-ui-text-and-labels-to-present-it-as-a-tender-business-guestbook-inquiries-message-board-public-notes-including-updating-headings-empty-states-and-message-list-headings-keep-the-same-backend-functionality-posting-and-viewing-messages-and-preserve-existing-validation-behavior-on-the-frontend",
+      "featureTitle": "Rework the Wall page UI text and labels to present it as a tender business “Guestbook / Inquiries” message board (public notes), including updating headings, empty states, and message list headings; keep the same backend functionality (posting and viewing messages) and preserve existing validation behavior on the frontend.",
+      "files": [
+        "frontend/src/components/message-wall/MessageForm.tsx",
+        "frontend/src/pages/MessageWallPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-replace-the-about-page-content-with-tender-business-appropriate-information-what-the-business-does-the-approach-process-at-a-high-level-and-a-simple-disclaimer-that-messages-are-public-since-the-wall-is-public-remove-the-fake-hack-parody-disclaimer-content",
+      "featureTitle": "Replace the About page content with tender-business appropriate information: what the business does, the approach/process at a high level, and a simple disclaimer that messages are public (since the Wall is public); remove the Fake Hack parody disclaimer content.",
       "files": [
         "frontend/src/pages/AboutPage.tsx"
       ],
@@ -57,15 +78,25 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-9"
+        "REQ-15"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-update-navigation-labels-and-lightweight-branding-elements-e-g-the-nav-icon-letter-and-labels-like-message-wall-to-better-match-the-fake-hack-theme-without-changing-the-underlying-page-ids-routing-logic-home-wall-about",
-      "featureTitle": "Update navigation labels and lightweight branding elements (e.g., the nav icon letter and labels like “Message Wall”) to better match the “Fake Hack” theme, without changing the underlying page IDs/routing logic (home/wall/about).",
+      "featureId": "feature-update-the-site-s-visual-theme-from-the-current-hacker-monospace-aesthetic-to-a-warm-professional-tender-business-aesthetic-by-adjusting-global-typography-and-the-existing-color-tokens-including-the-current-hack-variables-and-updating-key-ui-surfaces-nav-hero-gradients-borders-shadows-to-match-the-new-palette-consistently",
+      "featureTitle": "Update the site’s visual theme from the current hacker/monospace aesthetic to a warm, professional “tender business” aesthetic by adjusting global typography and the existing color tokens (including the current hack-* variables) and updating key UI surfaces (nav, hero gradients, borders, shadows) to match the new palette consistently.",
       "files": [
-        "frontend/src/components/layout/SiteNav.tsx"
+        "frontend/src/components/layout/SiteLayout.tsx",
+        "frontend/src/components/layout/SiteNav.tsx",
+        "frontend/src/components/message-wall/MessageForm.tsx",
+        "frontend/src/components/widgets/DelightButton.tsx",
+        "frontend/src/components/widgets/MiniChallenge.tsx",
+        "frontend/src/components/widgets/RandomCard.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/AboutPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/MessageWallPage.tsx",
+        "frontend/tailwind.config.js"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -75,13 +106,13 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-10"
+        "REQ-16"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-replace-the-current-generated-theme-images-with-new-fake-hack-themed-generated-static-images-and-update-the-frontend-to-reference-the-new-filenames-from-assets-generated-without-fetching-images-from-the-backend",
-      "featureTitle": "Replace the current generated theme images with new “Fake Hack” themed generated static images and update the frontend to reference the new filenames from /assets/generated without fetching images from the backend.",
+      "featureId": "feature-add-and-render-new-generated-static-brand-images-for-the-tender-business-theme-hero-logo-style-image-and-a-subtle-background-pattern-from-frontend-public-assets-generated-and-update-the-frontend-to-reference-the-new-filenames-instead-of-the-current-fakehack-images-do-not-fetch-images-from-the-backend",
+      "featureTitle": "Add and render new generated static brand images for the tender business theme (hero/logo-style image and a subtle background pattern) from frontend/public/assets/generated, and update the frontend to reference the new filenames instead of the current fakehack-* images (do not fetch images from the backend).",
       "files": [
         "frontend/src/components/layout/SiteLayout.tsx",
         "frontend/src/pages/HomePage.tsx"
@@ -94,7 +125,7 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-11"
+        "REQ-17"
       ],
       "confidence": "high"
     }

@@ -1,144 +1,216 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Rebrand existing site into “Fake Hack” hackathon-parody theme (frontend-only)",
+  "title": "Rebrand Fake Hack into a professional tender business website (copy, theme, and visuals)",
   "requirements": [
     {
-      "id": "REQ-7",
-      "summary": "Rebrand all user-facing copy from “Fun Zone” to “Fake Hack” across Home, Message Wall, About, navigation, and footer without changing structure or functionality.",
+      "id": "REQ-12",
+      "summary": "Rebrand all user-facing copy (Home/Wall/About, nav, footer, document title) to a professional tender business theme while keeping existing page IDs and routing unchanged.",
       "acceptanceCriteria": [
-        "Home page hero heading/tagline no longer says “Fun Zone” and clearly presents the “Fake Hack” theme in English",
-        "Top navigation brand text no longer says “Fun Zone” and fits the “Fake Hack” theme",
-        "Message Wall page title/description reflect the “Fake Hack” theme while remaining a public message wall",
-        "About page content reflects the “Fake Hack” theme in English",
-        "No changes to backend APIs are required for the rebrand"
+        "The navigation still routes between the same internal pages using IDs: home, wall, about.",
+        "No visible text on the site references “Fake Hack”, “Hacker Wall”, “hacking”, “parody hackathon”, or similar hacker-themed phrasing.",
+        "The browser tab title is updated from the current Fake Hack title to match the tender business branding.",
+        "All updated user-facing text is in English."
       ],
       "file_operations": [
         {
           "path": "frontend/index.html",
           "operation": "modify",
-          "description": "Update document title/metadata copy (if present) to “Fake Hack” branding while keeping the app mount and scripts unchanged."
-        },
-        {
-          "path": "frontend/src/components/layout/SiteLayout.tsx",
-          "operation": "modify",
-          "description": "Update footer copy to match the “Fake Hack” theme (English) while preserving layout structure and existing links."
+          "description": "Update the document <title> to the new tender business branding (remove all Fake Hack/parody wording)."
         },
         {
           "path": "frontend/src/components/layout/SiteNav.tsx",
           "operation": "modify",
-          "description": "Update top navigation brand text and any visible branding copy to “Fake Hack” while keeping the same page IDs/routing logic (home/wall/about). Continue using the shadcn-ui Button component for styling consistency; verify the component's usage instructions before implementing."
+          "description": "Update site branding text and nav item labels to tender-business language while preserving the existing page IDs (home/wall/about) and onNavigate behavior. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteLayout.tsx",
+          "operation": "modify",
+          "description": "Rewrite footer copy to match the tender-business tone and remove hacker-themed styling/copy references. Verify the component's usage instructions before implementing."
         },
         {
           "path": "frontend/src/pages/HomePage.tsx",
           "operation": "modify",
-          "description": "Replace remaining “Fun Zone” hero/section copy with “Fake Hack” themed English copy while keeping the existing section structure (hero, widgets section, CTA) intact."
+          "description": "Remove remaining Fake Hack/parody/hackathon copy on the Home page (headings, sections, CTAs) and replace with tender-business copy, keeping the same route and overall responsiveness. Verify the component's usage instructions before implementing."
         },
         {
           "path": "frontend/src/pages/MessageWallPage.tsx",
           "operation": "modify",
-          "description": "Update Message Wall page heading/description/empty-state copy to fit the “Fake Hack” theme while keeping the message wall functionality unchanged. Continue using shadcn-ui Card/Skeleton components already in use; verify the component's usage instructions before implementing."
+          "description": "Replace Wall page headings/supporting copy to match a professional Guestbook / Inquiries message board and remove hacker-themed wording, without altering the underlying message wall behavior. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "modify",
+          "description": "Replace About page headings and any remaining Fake Hack/parody phrasing with professional tender-business copy, keeping the existing page structure and route. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Update the Home page into a tender business landing page (business name, value proposition, services, CTA to Wall as Guestbook/Inquiries) while keeping layout responsiveness and widgets functional with updated tone.",
+      "acceptanceCriteria": [
+        "Home page hero no longer uses hacker/hackathon language and presents a business-oriented headline and subheadline.",
+        "Home page includes a services section with at least 3 service bullets/cards relevant to tender business support (e.g., bid writing, compliance review, submission readiness).",
+        "Home page includes a call-to-action that directs users to the Wall page for leaving a note/inquiry (without changing the underlying page route/id).",
+        "Interactive widgets remain present and functional, but their labels/descriptions are rewritten to match the new business tone."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Rework Home content into a tender-business landing page: add business name, value proposition, services (>=3 items), and a CTA that instructs users to use the existing Wall page as “Guestbook / Inquiries” (do not change routing logic). Keep the interactive widgets section present and wired as-is. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/widgets/DelightButton.tsx",
+          "operation": "modify",
+          "description": "Rewrite the widget title/description/button microcopy to fit a professional tender-business tone (retain functionality). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/widgets/RandomCard.tsx",
+          "operation": "modify",
+          "description": "Rewrite the widget title/description/button label and any displayed copy to fit a professional tender-business tone (retain randomization/flip behavior). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/widgets/MiniChallenge.tsx",
+          "operation": "modify",
+          "description": "Rewrite the widget title/description and in-widget messages to fit a professional tender-business tone while keeping the mini-game functional and responsive. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Rework the Wall page UI text/labels to present it as a tender-business Guestbook / Inquiries board while preserving existing validation behavior and backend persistence.",
+      "acceptanceCriteria": [
+        "Wall page heading and supporting text are business-appropriate (no hacker-themed terms like “transmissions”, “hack the wall”).",
+        "Message form placeholder, button label, and validation error messages are business-appropriate while still preventing empty submissions and enforcing max length.",
+        "Posting a message still adds it to the list and persists via the existing backend.",
+        "The page remains accessible and readable in both light and dark mode (if supported by the current theme)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/MessageWallPage.tsx",
+          "operation": "modify",
+          "description": "Update Wall page headings, section titles, and empty state copy to “Guestbook / Inquiries” wording; keep the same data flow (useMessageWall) and list rendering behavior. Verify the component's usage instructions before implementing."
         },
         {
           "path": "frontend/src/components/message-wall/MessageForm.tsx",
           "operation": "modify",
-          "description": "Rebrand user-facing form strings (title/description/placeholder/button/error microcopy) to “Fake Hack” themed English text without changing validation behavior (non-empty, max length) or submit mechanics. Continue using shadcn-ui Card/Button/Textarea/Alert components; verify the component's usage instructions before implementing."
+          "description": "Update form labels, placeholder text, button text, and validation error messages to be business-appropriate, while preserving current validation rules (non-empty + max length) and submission behavior. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Replace About page content with tender-business information (what you do, approach, public-message disclaimer) and remove parody/hacking disclaimer content without adding routes.",
+      "acceptanceCriteria": [
+        "About page contains no parody/hacking disclaimer text and instead describes the tender business in a professional tone.",
+        "About page includes a clear notice that Wall/Guestbook posts are public and should not include sensitive information.",
+        "About page uses existing layout components (cards/alerts) without introducing new routes."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "modify",
+          "description": "Replace About page content with professional tender-business sections (what we do, high-level process/approach) and add a clear notice that Guestbook/Wall posts are public and should not include sensitive info; keep existing UI components (cards/alerts) and no new routes. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Update global theme from hacker/monospace aesthetic to a warm professional tender-business aesthetic via typography, color tokens (repurpose hack-* variables), and consistent surface styling.",
+      "acceptanceCriteria": [
+        "Global typography no longer defaults to a terminal/monospace feel; the primary body text uses a professional sans-serif style.",
+        "The primary accent colors are updated away from neon hacker colors to a warm/professional palette, applied consistently across nav, headings, buttons, and highlights.",
+        "No components visibly rely on “hack-green/hack-cyan/hack-purple” meaningfully as hacker branding; if the variables remain, they are repurposed to the new palette consistently.",
+        "Visual consistency is maintained across Home, Wall, and About pages (spacing, borders, gradients, and component style)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global typography to a professional sans-serif body font and repurpose the existing CSS color tokens (including --hack-green/--hack-cyan/--hack-purple) to a warm, professional palette for both light and dark mode."
         },
         {
-          "path": "frontend/src/pages/AboutPage.tsx",
+          "path": "frontend/tailwind.config.js",
           "operation": "modify",
-          "description": "Update About page headings and card copy from “Fun Zone” to “Fake Hack” while keeping overall layout and existing card-based structure. Continue using shadcn-ui Card components; verify the component's usage instructions before implementing."
-        }
-      ]
-    },
-    {
-      "id": "REQ-8",
-      "summary": "Revise Home page into a playful fake hackathon landing experience with parody challenges/track blurbs and a CTA to post on the wall, retaining the three existing widgets and responsive layout.",
-      "acceptanceCriteria": [
-        "Home page still renders the three existing widgets (DelightButton, RandomCard, MiniChallenge) and they function as before",
-        "Home page copy reads as a “Fake Hack” hackathon landing experience (parody) in English",
-        "CTA section encourages posting to the wall using “Fake Hack” themed language",
-        "Page remains responsive (mobile and desktop) and uses existing Tailwind styling conventions"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/pages/HomePage.tsx",
-          "operation": "modify",
-          "description": "Update hero and supporting sections to include playful “Fake Hack” welcome copy, parody tracks/challenges blurbs, and a clear CTA directing users to the Message Wall (without adding new routes). Preserve existing widget imports, widget rendering order, and responsive Tailwind layout."
-        }
-      ]
-    },
-    {
-      "id": "REQ-9",
-      "summary": "Update About page to explain “Fake Hack” and add a clear disclaimer that it’s a parody for fun/creativity and not for real hacking or harmful activity.",
-      "acceptanceCriteria": [
-        "About page contains an explicit English disclaimer stating the site is a parody/for fun and not for real hacking",
-        "About page references the public wall as part of the “Fake Hack” experience without changing its functionality",
-        "No references remain that contradict the new “Fake Hack” theme (e.g., “About Fun Zone”)"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/pages/AboutPage.tsx",
-          "operation": "modify",
-          "description": "Rewrite About content to describe “Fake Hack” as a fictional hackathon-parody site and add a prominent, explicit English disclaimer (parody/for creativity; not real hacking/harmful activity). Keep the existing layout and card structure using shadcn-ui Card components; verify the component's usage instructions before implementing."
-        }
-      ]
-    },
-    {
-      "id": "REQ-10",
-      "summary": "Adjust navigation labels and lightweight branding (e.g., brand icon letter and labels) to match “Fake Hack” while preserving existing page IDs/routing logic.",
-      "acceptanceCriteria": [
-        "Navigation still switches between the same three pages using the existing page IDs",
-        "Nav labels/brand reflect the “Fake Hack” theme in English (e.g., brand name and wall label updated)",
-        "No changes are made to any immutable template hook/component paths"
-      ],
-      "file_operations": [
+          "description": "Adjust Tailwind theme extensions (fonts/shadows as needed) to support the updated tender-business visual style while continuing to map hack-* utility colors to the repurposed CSS variables."
+        },
         {
           "path": "frontend/src/components/layout/SiteNav.tsx",
           "operation": "modify",
-          "description": "Update brand mark (e.g., icon letter) and nav item labels (including “Message Wall”) to “Fake Hack” themed English labels while keeping navItems IDs exactly 'home' | 'wall' | 'about'. Continue using the shadcn-ui Button component; verify the component's usage instructions before implementing."
-        }
-      ]
-    },
-    {
-      "id": "REQ-11",
-      "summary": "Replace generated theme images with new “Fake Hack” themed static images and update UI references to the new filenames from frontend/public/assets/generated (no backend image fetching).",
-      "acceptanceCriteria": [
-        "Home page hero image uses the new mascot image from frontend/public/assets/generated",
-        "Site background pattern uses the new pattern image from frontend/public/assets/generated",
-        "No image requests are routed through the backend; images are referenced as static assets",
-        "All image alt text is in English and matches the new theme"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/public/assets/generated/fakehack-mascot.dim_512x512.png",
-          "operation": "create",
-          "description": "Add the new generated static mascot image at frontend/public/assets/generated/fakehack-mascot.dim_512x512.png and ensure it is referenced as a static asset (not via backend)."
-        },
-        {
-          "path": "frontend/public/assets/generated/fakehack-pattern.dim_2048x2048.png",
-          "operation": "create",
-          "description": "Add the new generated static seamless background pattern at frontend/public/assets/generated/fakehack-pattern.dim_2048x2048.png and ensure it is referenced as a static asset (not via backend)."
-        },
-        {
-          "path": "frontend/public/assets/generated/fun-mascot.dim_512x512.png",
-          "operation": "delete",
-          "description": "Remove the old theme mascot asset to prevent stale references after rebranding."
-        },
-        {
-          "path": "frontend/public/assets/generated/fun-pattern.dim_2048x2048.png",
-          "operation": "delete",
-          "description": "Remove the old theme pattern asset to prevent stale references after rebranding."
-        },
-        {
-          "path": "frontend/src/pages/HomePage.tsx",
-          "operation": "modify",
-          "description": "Update the hero image src to reference frontend/public/assets/generated/fakehack-mascot.dim_512x512.png and set English alt text matching the “Fake Hack” theme."
+          "description": "Update nav styling classes (gradients, font usage, shadows/borders) to match the new warm professional palette and non-monospace branding, while keeping navigation logic unchanged. Verify the component's usage instructions before implementing."
         },
         {
           "path": "frontend/src/components/layout/SiteLayout.tsx",
           "operation": "modify",
-          "description": "Update the background pattern reference to use frontend/public/assets/generated/fakehack-pattern.dim_2048x2048.png as a static asset (no backend fetching)."
+          "description": "Update key layout surfaces (background overlay opacity, borders, footer styling accents) to consistently use the new palette and typography across pages. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Update hero gradients/typography and section styling to match the warm professional theme while preserving responsiveness and overall structure. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/MessageWallPage.tsx",
+          "operation": "modify",
+          "description": "Update Wall page accent styling (gradients, borders, hover shadows) to align with the new warm professional palette and improve light/dark readability. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "modify",
+          "description": "Update About page accent styling (headings, card borders, alert styling) to align with the new warm professional palette and typography. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/message-wall/MessageForm.tsx",
+          "operation": "modify",
+          "description": "Update form surface styling (border accents, button gradients, typography classes) to match the new warm professional theme while keeping validation and behavior unchanged. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/widgets/DelightButton.tsx",
+          "operation": "modify",
+          "description": "Update widget styling accents (borders/gradients/colors) to match the new warm professional palette while retaining widget behavior. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/widgets/RandomCard.tsx",
+          "operation": "modify",
+          "description": "Update widget styling accents (borders/gradients/colors) to match the new warm professional palette while retaining widget behavior. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/widgets/MiniChallenge.tsx",
+          "operation": "modify",
+          "description": "Update widget styling accents (borders/gradients/colors) to match the new warm professional palette while retaining widget behavior. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Add and render new generated static brand images (hero/logo and background pattern) from frontend/public/assets/generated and replace current fakehack-* references.",
+      "acceptanceCriteria": [
+        "Home page hero image uses the new tender-business image asset instead of /assets/generated/fakehack-mascot.dim_512x512.png.",
+        "The SiteLayout background uses the new pattern asset instead of /assets/generated/fakehack-pattern.dim_2048x2048.png.",
+        "Images are served as static assets from frontend/public/assets/generated and are not requested from the backend.",
+        "All image alt text is updated to describe the new visuals (no Fake Hack references)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/tenderbiz-hero.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated tender-business hero/logo illustration asset at frontend/public/assets/generated/tenderbiz-hero.dim_512x512.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/tenderbiz-pattern.dim_2048x2048.png",
+          "operation": "create",
+          "description": "Add the generated tender-business seamless background pattern asset at frontend/public/assets/generated/tenderbiz-pattern.dim_2048x2048.png."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Replace the hero image reference to use frontend/public/assets/generated/tenderbiz-hero.dim_512x512.png and update the <img> alt text to describe the tender-business visual (no Fake Hack references). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteLayout.tsx",
+          "operation": "modify",
+          "description": "Replace the layout background pattern reference to use frontend/public/assets/generated/tenderbiz-pattern.dim_2048x2048.png (static asset), keeping it as a purely frontend-served background. Verify the component's usage instructions before implementing."
         }
       ]
     }

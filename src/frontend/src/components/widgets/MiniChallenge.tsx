@@ -36,9 +36,9 @@ export default function MiniChallenge() {
       setMessage(`🎉 Correct! You won in ${attempts + 1} attempts!`);
       setIsWon(true);
     } else if (guessNum < targetNumber) {
-      setMessage('📈 Too low! Try higher!');
+      setMessage('📈 Too low! Try a higher number!');
     } else {
-      setMessage('📉 Too high! Try lower!');
+      setMessage('📉 Too high! Try a lower number!');
     }
   };
 
@@ -49,16 +49,16 @@ export default function MiniChallenge() {
   };
 
   return (
-    <Card className="hover:shadow-xl transition-all duration-300 border-2 border-fun-yellow/30 hover:border-fun-yellow">
+    <Card className="hover:shadow-warm transition-all duration-300 border-2 border-hack-purple/20 hover:border-hack-purple/40">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Trophy className="w-5 h-5 text-fun-yellow" />
-          Number Guesser
+          <Trophy className="w-5 h-5 text-hack-purple" />
+          Number Challenge
         </CardTitle>
-        <CardDescription>Can you guess the number?</CardDescription>
+        <CardDescription>Test your intuition!</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="min-h-[60px] flex items-center justify-center p-4 bg-gradient-to-br from-fun-yellow/10 to-fun-orange/10 rounded-lg">
+        <div className="min-h-[60px] flex items-center justify-center p-4 bg-gradient-to-br from-hack-purple/10 to-hack-green/10 rounded-lg">
           <p className="text-center font-medium">{message}</p>
         </div>
         <div className="flex gap-2">
@@ -75,7 +75,7 @@ export default function MiniChallenge() {
           />
           <Button
             onClick={isWon ? resetGame : handleGuess}
-            className="bg-gradient-to-r from-fun-yellow to-fun-orange hover:from-fun-yellow/90 hover:to-fun-orange/90 text-white"
+            className="bg-gradient-to-r from-hack-purple to-hack-green hover:from-hack-purple/90 hover:to-hack-green/90 text-white"
           >
             {isWon ? 'Play Again' : 'Guess'}
           </Button>

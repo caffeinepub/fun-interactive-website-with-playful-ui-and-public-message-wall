@@ -4,16 +4,16 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Smile } from 'lucide-react';
 
 const content = [
-  { type: 'compliment', text: "You're doing better than you think! 💪" },
-  { type: 'compliment', text: 'Your smile can light up a room! 😊' },
-  { type: 'compliment', text: "You're one of a kind! 🌟" },
-  { type: 'joke', text: 'Why did the scarecrow win an award? He was outstanding in his field! 🌾' },
-  { type: 'joke', text: 'What do you call a bear with no teeth? A gummy bear! 🐻' },
-  { type: 'joke', text: 'Why did the bicycle fall over? It was two tired! 🚲' },
-  { type: 'compliment', text: 'You bring out the best in people! 🌈' },
-  { type: 'joke', text: 'What did the ocean say to the beach? Nothing, it just waved! 🌊' },
-  { type: 'compliment', text: 'Your creativity knows no bounds! 🎨' },
-  { type: 'joke', text: 'Why did the math book look sad? It had too many problems! 📚' },
+  { type: 'tip', text: "Success in tendering comes from understanding the client's needs. 💼" },
+  { type: 'tip', text: 'Always read the tender requirements carefully before starting. 📋' },
+  { type: 'tip', text: "Compliance is key - one missed requirement can disqualify your bid. ✓" },
+  { type: 'quote', text: '"The best preparation for tomorrow is doing your best today." - H. Jackson Brown Jr.' },
+  { type: 'tip', text: 'Clear, concise writing wins more tenders than jargon. ✍️' },
+  { type: 'quote', text: '"Quality is not an act, it is a habit." - Aristotle' },
+  { type: 'tip', text: 'Start early - rushed submissions rarely win contracts. ⏰' },
+  { type: 'quote', text: '"Success is where preparation and opportunity meet." - Bobby Unser' },
+  { type: 'tip', text: 'Tailor each response to the specific evaluation criteria. 🎯' },
+  { type: 'quote', text: '"Excellence is not a destination; it is a continuous journey." - Brian Tracy' },
 ];
 
 export default function RandomCard() {
@@ -30,28 +30,28 @@ export default function RandomCard() {
   };
 
   return (
-    <Card className="hover:shadow-xl transition-all duration-300 border-2 border-fun-pink/30 hover:border-fun-pink">
+    <Card className="hover:shadow-warm transition-all duration-300 border-2 border-hack-cyan/20 hover:border-hack-cyan/40">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Smile className="w-5 h-5 text-fun-pink" />
-          Random Joy
+          <Smile className="w-5 h-5 text-hack-cyan" />
+          Tender Tips
         </CardTitle>
-        <CardDescription>Get a compliment or joke!</CardDescription>
+        <CardDescription>Get helpful advice and inspiration!</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div
-          className={`min-h-[100px] flex items-center justify-center p-4 bg-gradient-to-br from-fun-pink/10 to-fun-yellow/10 rounded-lg transition-all duration-300 ${
+          className={`min-h-[100px] flex items-center justify-center p-4 bg-gradient-to-br from-hack-cyan/10 to-hack-purple/10 rounded-lg transition-all duration-300 ${
             isFlipping ? 'opacity-0 scale-95' : 'opacity-100 scale-100'
           }`}
         >
-          <p className="text-center text-lg font-medium">{currentContent.text}</p>
+          <p className="text-center text-base font-medium leading-relaxed">{currentContent.text}</p>
         </div>
         <Button
           onClick={getRandomContent}
           variant="outline"
-          className="w-full border-fun-pink hover:bg-fun-pink/10"
+          className="w-full border-hack-cyan hover:bg-hack-cyan/10"
         >
-          Get Another!
+          Get Another Tip
         </Button>
       </CardContent>
     </Card>

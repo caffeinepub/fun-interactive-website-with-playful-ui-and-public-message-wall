@@ -1,126 +1,145 @@
 {
   "kind": "build_request",
-  "title": "Pivot existing fun site into a “Fake Hack” hackathon-themed website",
+  "title": "Pivot Fake Hack parody site into a tender business website (copy, theme, and visuals)",
   "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-7",
-      "text": "Rebrand the existing site from “Fun Zone” to a “Fake Hack” (hackathon-style parody) theme by updating user-facing copy (titles, headings, taglines, descriptions) across the Home, Message Wall, About pages, navigation, and footer while keeping the existing page structure and functionality intact.",
+      "id": "REQ-12",
+      "text": "Rebrand all user-facing copy across the Home, Wall, About pages, site navigation, footer, and document title from the “Fake Hack” parody/hacker theme to a professional “tender business” website theme, while keeping the existing page IDs and routing logic unchanged (home/wall/about).",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-4"
+          "msg-1"
         ],
         "quotes": [
-          "make a website for fake hack"
+          "make a website for a tender busness"
         ]
       },
       "acceptanceCriteria": [
-        "Home page hero heading/tagline no longer says “Fun Zone” and clearly presents the “Fake Hack” theme in English",
-        "Top navigation brand text no longer says “Fun Zone” and fits the “Fake Hack” theme",
-        "Message Wall page title/description reflect the “Fake Hack” theme while remaining a public message wall",
-        "About page content reflects the “Fake Hack” theme in English",
-        "No changes to backend APIs are required for the rebrand"
+        "The navigation still routes between the same internal pages using IDs: home, wall, about.",
+        "No visible text on the site references “Fake Hack”, “Hacker Wall”, “hacking”, “parody hackathon”, or similar hacker-themed phrasing.",
+        "The browser tab title is updated from the current Fake Hack title to match the tender business branding.",
+        "All updated user-facing text is in English."
       ]
     },
     {
-      "id": "REQ-8",
-      "text": "Update the Home page content to feel like a playful fake hackathon landing page (e.g., “Fake Hack” welcome, playful fake challenges/track blurbs, and a call-to-action to post on the wall) while retaining the existing interactive widgets section and layout responsiveness.",
+      "id": "REQ-13",
+      "text": "Update the Home page content to function as a tender business landing page: include a clear business name, a short value proposition, a concise list of services (tendering/bidding support), and a call-to-action that points users to the Wall page as a “Guestbook / Inquiries” page; keep the existing overall layout responsiveness and the interactive widgets section, but adjust widget headings/descriptions to fit the tender business tone.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-4"
+          "msg-1"
         ],
         "quotes": [
-          "make a website for fake hack"
+          "make a website for a tender busness"
         ]
       },
       "acceptanceCriteria": [
-        "Home page still renders the three existing widgets (DelightButton, RandomCard, MiniChallenge) and they function as before",
-        "Home page copy reads as a “Fake Hack” hackathon landing experience (parody) in English",
-        "CTA section encourages posting to the wall using “Fake Hack” themed language",
-        "Page remains responsive (mobile and desktop) and uses existing Tailwind styling conventions"
+        "Home page hero no longer uses hacker/hackathon language and presents a business-oriented headline and subheadline.",
+        "Home page includes a services section with at least 3 service bullets/cards relevant to tender business support (e.g., bid writing, compliance review, submission readiness).",
+        "Home page includes a call-to-action that directs users to the Wall page for leaving a note/inquiry (without changing the underlying page route/id).",
+        "Interactive widgets remain present and functional, but their labels/descriptions are rewritten to match the new business tone."
       ]
     },
     {
-      "id": "REQ-9",
-      "text": "Update the About page to describe what “Fake Hack” is (a playful, fictional hackathon-style site), and add a clear, user-facing disclaimer that it is for fun/creativity and not for real hacking or harmful activity.",
+      "id": "REQ-14",
+      "text": "Rework the Wall page UI text and labels to present it as a tender business “Guestbook / Inquiries” message board (public notes), including updating headings, empty states, and message list headings; keep the same backend functionality (posting and viewing messages) and preserve existing validation behavior on the frontend.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-4"
+          "msg-1"
         ],
         "quotes": [
-          "make a website for fake hack"
+          "make a website for a tender busness"
         ]
       },
       "acceptanceCriteria": [
-        "About page contains an explicit English disclaimer stating the site is a parody/for fun and not for real hacking",
-        "About page references the public wall as part of the “Fake Hack” experience without changing its functionality",
-        "No references remain that contradict the new “Fake Hack” theme (e.g., “About Fun Zone”)"
+        "Wall page heading and supporting text are business-appropriate (no hacker-themed terms like “transmissions”, “hack the wall”).",
+        "Message form placeholder, button label, and validation error messages are business-appropriate while still preventing empty submissions and enforcing max length.",
+        "Posting a message still adds it to the list and persists via the existing backend.",
+        "The page remains accessible and readable in both light and dark mode (if supported by the current theme)."
       ]
     },
     {
-      "id": "REQ-10",
-      "text": "Update navigation labels and lightweight branding elements (e.g., the nav icon letter and labels like “Message Wall”) to better match the “Fake Hack” theme, without changing the underlying page IDs/routing logic (home/wall/about).",
+      "id": "REQ-15",
+      "text": "Replace the About page content with tender-business appropriate information: what the business does, the approach/process at a high level, and a simple disclaimer that messages are public (since the Wall is public); remove the Fake Hack parody disclaimer content.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-4"
+          "msg-1"
         ],
         "quotes": [
-          "make a website for fake hack"
+          "make a website for a tender busness"
         ]
       },
       "acceptanceCriteria": [
-        "Navigation still switches between the same three pages using the existing page IDs",
-        "Nav labels/brand reflect the “Fake Hack” theme in English (e.g., brand name and wall label updated)",
-        "No changes are made to any immutable template hook/component paths"
+        "About page contains no parody/hacking disclaimer text and instead describes the tender business in a professional tone.",
+        "About page includes a clear notice that Wall/Guestbook posts are public and should not include sensitive information.",
+        "About page uses existing layout components (cards/alerts) without introducing new routes."
       ]
     },
     {
-      "id": "REQ-11",
-      "text": "Replace the current generated theme images with new “Fake Hack” themed generated static images and update the frontend to reference the new filenames from /assets/generated without fetching images from the backend.",
+      "id": "REQ-16",
+      "text": "Update the site’s visual theme from the current hacker/monospace aesthetic to a warm, professional “tender business” aesthetic by adjusting global typography and the existing color tokens (including the current hack-* variables) and updating key UI surfaces (nav, hero gradients, borders, shadows) to match the new palette consistently.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-4"
+          "msg-1"
         ],
         "quotes": [
-          "make a website for fake hack"
+          "make a website for a tender busness"
         ]
       },
       "acceptanceCriteria": [
-        "Home page hero image uses the new mascot image from frontend/public/assets/generated",
-        "Site background pattern uses the new pattern image from frontend/public/assets/generated",
-        "No image requests are routed through the backend; images are referenced as static assets",
-        "All image alt text is in English and matches the new theme"
+        "Global typography no longer defaults to a terminal/monospace feel; the primary body text uses a professional sans-serif style.",
+        "The primary accent colors are updated away from neon hacker colors to a warm/professional palette, applied consistently across nav, headings, buttons, and highlights.",
+        "No components visibly rely on “hack-green/hack-cyan/hack-purple” meaningfully as hacker branding; if the variables remain, they are repurposed to the new palette consistently.",
+        "Visual consistency is maintained across Home, Wall, and About pages (spacing, borders, gradients, and component style)."
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Add and render new generated static brand images for the tender business theme (hero/logo-style image and a subtle background pattern) from frontend/public/assets/generated, and update the frontend to reference the new filenames instead of the current fakehack-* images (do not fetch images from the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "make a website for a tender busness"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Home page hero image uses the new tender-business image asset instead of /assets/generated/fakehack-mascot.dim_512x512.png.",
+        "The SiteLayout background uses the new pattern asset instead of /assets/generated/fakehack-pattern.dim_2048x2048.png.",
+        "Images are served as static assets from frontend/public/assets/generated and are not requested from the backend.",
+        "All image alt text is updated to describe the new visuals (no Fake Hack references)."
       ]
     }
   ],
   "constraints": [
-    "Backend must remain a single Motoko actor (all logic in backend/main.mo); do not introduce additional backend services.",
-    "Do not edit files under frontend/src/components/ui or any paths listed as immutable in SYSTEM_CONTEXT (compose instead).",
-    "Keep existing Message Wall data model and validation behavior (max length and non-empty) unchanged unless explicitly required by the rebrand."
+    "Do not edit files under frontend/src/components/ui (shadcn components are read-only).",
+    "Do not edit immutable template hook/component paths listed in SYSTEM_CONTEXT (e.g., frontend/src/hooks/useInternetIdentity.ts(x), frontend/src/hooks/useActor.ts, frontend/src/main.tsx).",
+    "Keep the existing page IDs and routing logic unchanged (home/wall/about) as implemented in frontend/src/App.tsx.",
+    "Backend must remain a single Motoko actor (no additional canisters/services)."
   ],
   "nonGoals": [
-    "Building or enabling real hacking capabilities, exploitation guidance, malware/phishing content, or any features intended to cause harm.",
-    "Adding new authentication providers beyond Internet Identity.",
-    "Adding real-time chat/WebSockets or external database/services."
+    "Add payments, e-commerce, booking, or quote-generation workflows.",
+    "Add third-party auth providers; only Internet Identity is permitted if used.",
+    "Add private messaging or access control for Wall posts (Wall remains public with existing persistence).",
+    "Introduce external databases or third-party APIs."
   ],
   "imageRequirements": {
     "required": [
-      "Playful hackathon-parody mascot illustration (laptop + stickers + ‘fake hack’ vibes), flat/vector style, bold outlines (fakehack-mascot.dim_512x512.png)",
-      "Seamless whimsical background pattern with hackathon doodles (circuit lines, brackets, stars, confetti), light tone (fakehack-pattern.dim_2048x2048.png)"
+      "Warm professional tender-business hero/logo illustration, abstract/clean style (tenderbiz-hero.dim_512x512.png)",
+      "Seamless subtle background pattern with warm professional motifs (tenderbiz-pattern.dim_2048x2048.png)"
     ],
     "edits": []
   },
   "userProfileUpdate": {
     "goalsToAdd": [],
     "goalsToRemove": [],
-    "preferencesToAdd": [
-      "Use English for user-facing text."
-    ],
+    "preferencesToAdd": [],
     "preferencesToRemove": [],
     "miscToAdd": [],
     "miscToRemove": [],

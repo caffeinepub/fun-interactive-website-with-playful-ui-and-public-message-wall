@@ -77,13 +77,12 @@ export default {
             },
             boxShadow: {
                 xs: '0 1px 2px 0 rgba(0,0,0,0.05)',
-                'glow-green': '0 0 20px rgba(0, 255, 100, 0.3)',
-                'glow-cyan': '0 0 20px rgba(0, 200, 255, 0.3)',
-                'glow-purple': '0 0 20px rgba(150, 0, 255, 0.3)'
+                'warm': '0 4px 20px rgba(139, 92, 46, 0.15)',
+                'warm-lg': '0 10px 40px rgba(139, 92, 46, 0.2)'
             },
             fontFamily: {
-                mono: ['Courier New', 'Courier', 'monospace'],
-                sans: ['system-ui', '-apple-system', 'sans-serif']
+                sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                serif: ['Georgia', 'serif']
             },
             keyframes: {
                 'accordion-down': {

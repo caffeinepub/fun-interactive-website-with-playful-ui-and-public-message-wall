@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 5,
-  "summary": "Create a fun website for a fake hack (hackathon-style) with playful UI and interactive elements.",
+  "projectStateVersion": 7,
+  "summary": "Pivot from a playful “Fake Hack” parody site to a website for a tender business.",
   "architectural_notes": [],
   "known_issues": [],
   "isFixRequest": false,
-  "imageRequirements": "## Required Images\n- Playful hackathon-parody mascot illustration (laptop + stickers + ‘fake hack’ vibes), flat/vector style, bold outlines (fakehack-mascot.dim_512x512.png)\n- Seamless whimsical background pattern with hackathon doodles (circuit lines, brackets, stars, confetti), light tone (fakehack-pattern.dim_2048x2048.png)",
+  "imageRequirements": "## Required Images\n- Warm professional tender-business hero/logo illustration, abstract/clean style (tenderbiz-hero.dim_512x512.png)\n- Seamless subtle background pattern with warm professional motifs (tenderbiz-pattern.dim_2048x2048.png)",
   "existing_features": [
     {
       "id": "feature-create-a-playful-single-page-website-landing-experience-with-multiple-lightweight-interactive-widgets-no-auth-required-that-makes-the-site-feel-for-fun-e-g-a-delight-button-with-animations-a-random-compliment-joke-card-and-a-simple-mini-challenge",
@@ -94,6 +94,54 @@
         "REQ-11"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-rebrand-all-user-facing-copy-across-the-home-wall-about-pages-site-navigation-footer-and-document-title-from-the-fake-hack-parody-hacker-theme-to-a-professional-tender-business-website-theme-while-keeping-the-existing-page-ids-and-routing-logic-unchanged-home-wall-about",
+      "title": "Rebrand all user-facing copy across the Home, Wall, About pages, site navigation, footer, and document title from the “Fake Hack” parody/hacker theme to a professional “tender business” website theme, while keeping the existing page IDs and routing logic unchanged (home/wall/about).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-home-page-content-to-function-as-a-tender-business-landing-page-include-a-clear-business-name-a-short-value-proposition-a-concise-list-of-services-tendering-bidding-support-and-a-call-to-action-that-points-users-to-the-wall-page-as-a-guestbook-inquiries-page-keep-the-existing-overall-layout-responsiveness-and-the-interactive-widgets-section-but-adjust-widget-headings-descriptions-to-fit-the-tender-business-tone",
+      "title": "Update the Home page content to function as a tender business landing page: include a clear business name, a short value proposition, a concise list of services (tendering/bidding support), and a call-to-action that points users to the Wall page as a “Guestbook / Inquiries” page; keep the existing overall layout responsiveness and the interactive widgets section, but adjust widget headings/descriptions to fit the tender business tone.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-rework-the-wall-page-ui-text-and-labels-to-present-it-as-a-tender-business-guestbook-inquiries-message-board-public-notes-including-updating-headings-empty-states-and-message-list-headings-keep-the-same-backend-functionality-posting-and-viewing-messages-and-preserve-existing-validation-behavior-on-the-frontend",
+      "title": "Rework the Wall page UI text and labels to present it as a tender business “Guestbook / Inquiries” message board (public notes), including updating headings, empty states, and message list headings; keep the same backend functionality (posting and viewing messages) and preserve existing validation behavior on the frontend.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-about-page-content-with-tender-business-appropriate-information-what-the-business-does-the-approach-process-at-a-high-level-and-a-simple-disclaimer-that-messages-are-public-since-the-wall-is-public-remove-the-fake-hack-parody-disclaimer-content",
+      "title": "Replace the About page content with tender-business appropriate information: what the business does, the approach/process at a high level, and a simple disclaimer that messages are public (since the Wall is public); remove the Fake Hack parody disclaimer content.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-site-s-visual-theme-from-the-current-hacker-monospace-aesthetic-to-a-warm-professional-tender-business-aesthetic-by-adjusting-global-typography-and-the-existing-color-tokens-including-the-current-hack-variables-and-updating-key-ui-surfaces-nav-hero-gradients-borders-shadows-to-match-the-new-palette-consistently",
+      "title": "Update the site’s visual theme from the current hacker/monospace aesthetic to a warm, professional “tender business” aesthetic by adjusting global typography and the existing color tokens (including the current hack-* variables) and updating key UI surfaces (nav, hero gradients, borders, shadows) to match the new palette consistently.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-and-render-new-generated-static-brand-images-for-the-tender-business-theme-hero-logo-style-image-and-a-subtle-background-pattern-from-frontend-public-assets-generated-and-update-the-frontend-to-reference-the-new-filenames-instead-of-the-current-fakehack-images-do-not-fetch-images-from-the-backend",
+      "title": "Add and render new generated static brand images for the tender business theme (hero/logo-style image and a subtle background pattern) from frontend/public/assets/generated, and update the frontend to reference the new filenames instead of the current fakehack-* images (do not fetch images from the backend).",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
@@ -108,10 +156,16 @@
       "summary": "Pivot site concept to a “fake hack” (hackathon-style) website theme/content.",
       "reqIds": [],
       "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Create a website for a tender business (new site concept/theme/content).",
+      "reqIds": [],
+      "status": "pending"
     }
   ],
   "gameProjectType": "none",
-  "projectName": "Fun interactive website with playful UI and public message wall",
+  "projectName": "Tender business website",
   "clarification_mode": "instant",
   "clarification_rounds": 0
 }

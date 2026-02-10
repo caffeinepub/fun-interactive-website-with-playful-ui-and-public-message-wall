@@ -1,26 +1,26 @@
 {
   "kind": "spec_vs_diff_report",
   "version": "1.0",
-  "generatedAt": "2026-02-09T13:26:09.162Z",
-  "summary": "Most requested Fake Hack rebrand changes are implemented across layout/nav/pages, including updated copy, navigation labels, disclaimer on About, and static asset references for mascot/background pattern. However, the required new generated image files themselves are not present in the diff (no files added). Also, the footer adds a caffeine.ai credit/link that was not requested.",
+  "generatedAt": "2026-02-10T06:32:41.648Z",
+  "summary": "Most requested rebrand work appears implemented: navigation labels and branding updated, Home/Wall/About copy rewritten for a tender business theme, document title updated, warm professional color palette + sans-serif typography applied, and the layout/background + Home hero image references updated to the new tenderbiz asset filenames. The main gap is that the actual new image files were not added in the diff summary (no files added), so the new asset references may be broken unless those images exist already outside this diff.",
   "missing_requirements": [
     {
-      "id": "REQ-11",
-      "requirement": "Add/replace the generated theme images with new “Fake Hack” themed static images (mascot and background pattern) under frontend/public/assets/generated and reference the new filenames.",
-      "reason": "The code references the new filenames, but the diff shows no added files, so the required images themselves are not included/created by this change set.",
+      "id": "REQ-17",
+      "requirement": "Add new generated static brand images (tenderbiz-hero.dim_512x512.png and tenderbiz-pattern.dim_2048x2048.png) under frontend/public/assets/generated.",
+      "reason": "The code now references the new tenderbiz image filenames, but the diff shows no added files, so the required new static image assets themselves are not present in the change set.",
       "evidence": [
-        "frontend/src/pages/HomePage.tsx (references /assets/generated/fakehack-mascot.dim_512x512.png)",
-        "frontend/src/components/layout/SiteLayout.tsx (references /assets/generated/fakehack-pattern.dim_2048x2048.png)",
-        "File diff summary: Added: 0"
+        "frontend/src/pages/HomePage.tsx (references /assets/generated/tenderbiz-hero.dim_512x512.png)",
+        "frontend/src/components/layout/SiteLayout.tsx (references /assets/generated/tenderbiz-pattern.dim_2048x2048.png)",
+        "File diff summary: \"Added: 0\" / \"ADDED FILES: none\""
       ]
     }
   ],
   "hallucinated_features": [
     {
-      "description": "Footer adds a “Built with ❤️ using caffeine.ai” attribution link.",
-      "reason": "BuildRequest asks for rebrand copy updates, but does not request adding a new external credit/attribution link in the footer.",
+      "description": "Added dynamic UTM tracking identifier derived from window.location.hostname for the caffeine.ai footer link.",
+      "reason": "The BuildRequest does not ask for adding or modifying analytics/UTM attribution behavior; this is extra functionality beyond the rebrand/theme/image requirements.",
       "evidence": [
-        "frontend/src/components/layout/SiteLayout.tsx"
+        "frontend/src/components/layout/SiteLayout.tsx (appIdentifier computed from window.location.hostname and appended to caffeine.ai URL)"
       ]
     }
   ],
@@ -31,6 +31,9 @@
     "frontend/src/components/layout/SiteLayout.tsx",
     "frontend/src/components/layout/SiteNav.tsx",
     "frontend/src/components/message-wall/MessageForm.tsx",
+    "frontend/src/components/widgets/DelightButton.tsx",
+    "frontend/src/components/widgets/MiniChallenge.tsx",
+    "frontend/src/components/widgets/RandomCard.tsx",
     "frontend/src/index.css",
     "frontend/src/pages/AboutPage.tsx",
     "frontend/src/pages/HomePage.tsx",

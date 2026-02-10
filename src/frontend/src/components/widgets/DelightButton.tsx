@@ -4,16 +4,16 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Sparkles } from 'lucide-react';
 
 const phrases = [
-  'You are amazing! ✨',
-  'Keep shining! 🌟',
-  'You rock! 🎸',
+  'Excellent choice! ✨',
+  'Great decision! 🌟',
+  'Well done! 🎯',
   'Fantastic! 🎉',
   'Brilliant! 💡',
   'Wonderful! 🌈',
-  'Spectacular! 🎭',
-  'Magnificent! 👑',
-  'Incredible! 🚀',
-  'Outstanding! 🏆',
+  'Outstanding! 🎭',
+  'Superb! 👑',
+  'Impressive! 🚀',
+  'Remarkable! 🏆',
 ];
 
 export default function DelightButton() {
@@ -30,19 +30,19 @@ export default function DelightButton() {
   };
 
   return (
-    <Card className="hover:shadow-xl transition-all duration-300 border-2 border-fun-orange/30 hover:border-fun-orange">
+    <Card className="hover:shadow-warm transition-all duration-300 border-2 border-hack-green/20 hover:border-hack-green/40">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-fun-orange" />
-          Delight Button
+          <Sparkles className="w-5 h-5 text-hack-green" />
+          Engagement Button
         </CardTitle>
-        <CardDescription>Click for instant joy!</CardDescription>
+        <CardDescription>Click for instant feedback!</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <Button
           onClick={handleClick}
           size="lg"
-          className={`w-full text-lg font-bold bg-gradient-to-r from-fun-orange to-fun-pink hover:from-fun-orange/90 hover:to-fun-pink/90 text-white transition-all duration-300 ${
+          className={`w-full text-lg font-bold bg-gradient-to-r from-hack-green to-hack-cyan hover:from-hack-green/90 hover:to-hack-cyan/90 text-white transition-all duration-300 ${
             isAnimating ? 'scale-110' : 'scale-100'
           }`}
         >
@@ -50,7 +50,7 @@ export default function DelightButton() {
         </Button>
         <div className="text-center">
           <p className="text-sm text-muted-foreground">
-            Clicks: <span className="font-bold text-fun-orange text-lg">{clicks}</span>
+            Clicks: <span className="font-bold text-hack-green text-lg">{clicks}</span>
           </p>
         </div>
       </CardContent>

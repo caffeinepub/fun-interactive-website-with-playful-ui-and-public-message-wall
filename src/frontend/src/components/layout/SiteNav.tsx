@@ -11,7 +11,7 @@ interface SiteNavProps {
 export default function SiteNav({ currentPage, onNavigate }: SiteNavProps) {
   const navItems = [
     { id: 'home' as Page, label: 'Home', icon: Home },
-    { id: 'wall' as Page, label: 'Hacker Wall', icon: MessageCircle },
+    { id: 'wall' as Page, label: 'Guestbook', icon: MessageCircle },
     { id: 'about' as Page, label: 'About', icon: Info },
   ];
 
@@ -19,12 +19,12 @@ export default function SiteNav({ currentPage, onNavigate }: SiteNavProps) {
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded bg-gradient-to-br from-hack-green via-hack-cyan to-hack-purple flex items-center justify-center font-black text-white text-xl font-mono shadow-glow-green">
-              {'</>'}
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-hack-green via-hack-cyan to-hack-purple flex items-center justify-center font-bold text-white text-lg shadow-warm">
+              TP
             </div>
-            <span className="font-black text-xl hidden sm:inline font-mono tracking-tight">
-              FAKE HACK
+            <span className="font-bold text-xl hidden sm:inline tracking-tight text-foreground">
+              TenderPro Solutions
             </span>
           </div>
 
@@ -40,8 +40,8 @@ export default function SiteNav({ currentPage, onNavigate }: SiteNavProps) {
                   onClick={() => onNavigate(item.id)}
                   className={
                     isActive
-                      ? 'bg-gradient-to-r from-hack-green to-hack-cyan text-white hover:from-hack-green/90 hover:to-hack-cyan/90 font-mono'
-                      : 'font-mono'
+                      ? 'bg-gradient-to-r from-hack-green to-hack-cyan text-white hover:from-hack-green/90 hover:to-hack-cyan/90'
+                      : ''
                   }
                 >
                   <Icon className="w-4 h-4 mr-2" />

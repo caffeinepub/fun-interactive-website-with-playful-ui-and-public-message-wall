@@ -12,14 +12,14 @@ export default function MessageWallPage() {
     <div className="min-h-screen py-12 px-4">
       <div className="container mx-auto max-w-4xl">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded bg-gradient-to-br from-hack-green to-hack-cyan mb-6 shadow-glow-green">
+          <div className="inline-flex items-center justify-center w-20 h-20 rounded-xl bg-gradient-to-br from-hack-green to-hack-cyan mb-6 shadow-warm">
             <MessageCircle className="w-10 h-10 text-white" />
           </div>
-          <h1 className="text-5xl font-black mb-4 text-transparent bg-clip-text bg-gradient-to-r from-hack-green via-hack-cyan to-hack-purple font-mono">
-            {'// HACKER WALL'}
+          <h1 className="text-5xl font-bold mb-4 text-foreground">
+            Guestbook & Inquiries
           </h1>
-          <p className="text-xl text-muted-foreground">
-            Share your fake projects, imaginary breakthroughs, and creative nonsense with the community!
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            Leave us a message, ask a question, or share your tender requirements. We look forward to hearing from you!
           </p>
         </div>
 
@@ -30,7 +30,7 @@ export default function MessageWallPage() {
 
         {/* Messages List */}
         <div className="space-y-6">
-          <h2 className="text-2xl font-bold mb-6 font-mono">{'> recent_transmissions()'}</h2>
+          <h2 className="text-2xl font-bold mb-6 text-foreground">Recent Messages</h2>
           {isLoading ? (
             <div className="space-y-4">
               {[1, 2, 3].map((i) => (
@@ -47,8 +47,8 @@ export default function MessageWallPage() {
           ) : messages.length === 0 ? (
             <Card className="border-2 border-dashed border-hack-green/30">
               <CardContent className="py-12 text-center">
-                <p className="text-muted-foreground text-lg font-mono">
-                  {'// No messages yet. Be the first to hack the wall!'}
+                <p className="text-muted-foreground text-lg">
+                  No messages yet. Be the first to leave a note!
                 </p>
               </CardContent>
             </Card>
@@ -57,11 +57,11 @@ export default function MessageWallPage() {
               {messages.map((message) => (
                 <Card
                   key={message.id.toString()}
-                  className="hover:shadow-lg hover:shadow-hack-green/10 transition-all duration-200 border-l-4 border-l-hack-green"
+                  className="hover:shadow-warm transition-all duration-200 border-l-4 border-l-hack-green"
                 >
                   <CardHeader className="pb-3">
-                    <CardTitle className="text-sm text-muted-foreground font-normal font-mono">
-                      {'> '}{formatRelativeTime(message.timestamp)}
+                    <CardTitle className="text-sm text-muted-foreground font-normal">
+                      {formatRelativeTime(message.timestamp)}
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
