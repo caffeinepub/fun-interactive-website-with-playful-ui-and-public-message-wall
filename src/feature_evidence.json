@@ -1,0 +1,102 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-rebrand-the-existing-site-from-fun-zone-to-a-fake-hack-hackathon-style-parody-theme-by-updating-user-facing-copy-titles-headings-taglines-descriptions-across-the-home-message-wall-about-pages-navigation-and-footer-while-keeping-the-existing-page-structure-and-functionality-intact",
+      "featureTitle": "Rebrand the existing site from “Fun Zone” to a “Fake Hack” (hackathon-style parody) theme by updating user-facing copy (titles, headings, taglines, descriptions) across the Home, Message Wall, About pages, navigation, and footer while keeping the existing page structure and functionality intact.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/components/layout/SiteLayout.tsx",
+        "frontend/src/components/layout/SiteNav.tsx",
+        "frontend/src/components/message-wall/MessageForm.tsx",
+        "frontend/src/pages/AboutPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/MessageWallPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-home-page-content-to-feel-like-a-playful-fake-hackathon-landing-page-e-g-fake-hack-welcome-playful-fake-challenges-track-blurbs-and-a-call-to-action-to-post-on-the-wall-while-retaining-the-existing-interactive-widgets-section-and-layout-responsiveness",
+      "featureTitle": "Update the Home page content to feel like a playful fake hackathon landing page (e.g., “Fake Hack” welcome, playful fake challenges/track blurbs, and a call-to-action to post on the wall) while retaining the existing interactive widgets section and layout responsiveness.",
+      "files": [
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-about-page-to-describe-what-fake-hack-is-a-playful-fictional-hackathon-style-site-and-add-a-clear-user-facing-disclaimer-that-it-is-for-fun-creativity-and-not-for-real-hacking-or-harmful-activity",
+      "featureTitle": "Update the About page to describe what “Fake Hack” is (a playful, fictional hackathon-style site), and add a clear, user-facing disclaimer that it is for fun/creativity and not for real hacking or harmful activity.",
+      "files": [
+        "frontend/src/pages/AboutPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-navigation-labels-and-lightweight-branding-elements-e-g-the-nav-icon-letter-and-labels-like-message-wall-to-better-match-the-fake-hack-theme-without-changing-the-underlying-page-ids-routing-logic-home-wall-about",
+      "featureTitle": "Update navigation labels and lightweight branding elements (e.g., the nav icon letter and labels like “Message Wall”) to better match the “Fake Hack” theme, without changing the underlying page IDs/routing logic (home/wall/about).",
+      "files": [
+        "frontend/src/components/layout/SiteNav.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-replace-the-current-generated-theme-images-with-new-fake-hack-themed-generated-static-images-and-update-the-frontend-to-reference-the-new-filenames-from-assets-generated-without-fetching-images-from-the-backend",
+      "featureTitle": "Replace the current generated theme images with new “Fake Hack” themed generated static images and update the frontend to reference the new filenames from /assets/generated without fetching images from the backend.",
+      "files": [
+        "frontend/src/components/layout/SiteLayout.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

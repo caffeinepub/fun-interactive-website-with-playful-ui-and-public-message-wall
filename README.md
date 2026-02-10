@@ -1,2 +1,3 @@
-# fun-interactive-website-with-playful-ui-and-public-message-wall
-Exported from Caffeine project: Fun interactive website with playful UI and public message wall
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

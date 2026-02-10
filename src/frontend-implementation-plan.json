@@ -1,0 +1,146 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Rebrand existing site into “Fake Hack” hackathon-parody theme (frontend-only)",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "summary": "Rebrand all user-facing copy from “Fun Zone” to “Fake Hack” across Home, Message Wall, About, navigation, and footer without changing structure or functionality.",
+      "acceptanceCriteria": [
+        "Home page hero heading/tagline no longer says “Fun Zone” and clearly presents the “Fake Hack” theme in English",
+        "Top navigation brand text no longer says “Fun Zone” and fits the “Fake Hack” theme",
+        "Message Wall page title/description reflect the “Fake Hack” theme while remaining a public message wall",
+        "About page content reflects the “Fake Hack” theme in English",
+        "No changes to backend APIs are required for the rebrand"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Update document title/metadata copy (if present) to “Fake Hack” branding while keeping the app mount and scripts unchanged."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteLayout.tsx",
+          "operation": "modify",
+          "description": "Update footer copy to match the “Fake Hack” theme (English) while preserving layout structure and existing links."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteNav.tsx",
+          "operation": "modify",
+          "description": "Update top navigation brand text and any visible branding copy to “Fake Hack” while keeping the same page IDs/routing logic (home/wall/about). Continue using the shadcn-ui Button component for styling consistency; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Replace remaining “Fun Zone” hero/section copy with “Fake Hack” themed English copy while keeping the existing section structure (hero, widgets section, CTA) intact."
+        },
+        {
+          "path": "frontend/src/pages/MessageWallPage.tsx",
+          "operation": "modify",
+          "description": "Update Message Wall page heading/description/empty-state copy to fit the “Fake Hack” theme while keeping the message wall functionality unchanged. Continue using shadcn-ui Card/Skeleton components already in use; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/message-wall/MessageForm.tsx",
+          "operation": "modify",
+          "description": "Rebrand user-facing form strings (title/description/placeholder/button/error microcopy) to “Fake Hack” themed English text without changing validation behavior (non-empty, max length) or submit mechanics. Continue using shadcn-ui Card/Button/Textarea/Alert components; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "modify",
+          "description": "Update About page headings and card copy from “Fun Zone” to “Fake Hack” while keeping overall layout and existing card-based structure. Continue using shadcn-ui Card components; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Revise Home page into a playful fake hackathon landing experience with parody challenges/track blurbs and a CTA to post on the wall, retaining the three existing widgets and responsive layout.",
+      "acceptanceCriteria": [
+        "Home page still renders the three existing widgets (DelightButton, RandomCard, MiniChallenge) and they function as before",
+        "Home page copy reads as a “Fake Hack” hackathon landing experience (parody) in English",
+        "CTA section encourages posting to the wall using “Fake Hack” themed language",
+        "Page remains responsive (mobile and desktop) and uses existing Tailwind styling conventions"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Update hero and supporting sections to include playful “Fake Hack” welcome copy, parody tracks/challenges blurbs, and a clear CTA directing users to the Message Wall (without adding new routes). Preserve existing widget imports, widget rendering order, and responsive Tailwind layout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Update About page to explain “Fake Hack” and add a clear disclaimer that it’s a parody for fun/creativity and not for real hacking or harmful activity.",
+      "acceptanceCriteria": [
+        "About page contains an explicit English disclaimer stating the site is a parody/for fun and not for real hacking",
+        "About page references the public wall as part of the “Fake Hack” experience without changing its functionality",
+        "No references remain that contradict the new “Fake Hack” theme (e.g., “About Fun Zone”)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "modify",
+          "description": "Rewrite About content to describe “Fake Hack” as a fictional hackathon-parody site and add a prominent, explicit English disclaimer (parody/for creativity; not real hacking/harmful activity). Keep the existing layout and card structure using shadcn-ui Card components; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Adjust navigation labels and lightweight branding (e.g., brand icon letter and labels) to match “Fake Hack” while preserving existing page IDs/routing logic.",
+      "acceptanceCriteria": [
+        "Navigation still switches between the same three pages using the existing page IDs",
+        "Nav labels/brand reflect the “Fake Hack” theme in English (e.g., brand name and wall label updated)",
+        "No changes are made to any immutable template hook/component paths"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/layout/SiteNav.tsx",
+          "operation": "modify",
+          "description": "Update brand mark (e.g., icon letter) and nav item labels (including “Message Wall”) to “Fake Hack” themed English labels while keeping navItems IDs exactly 'home' | 'wall' | 'about'. Continue using the shadcn-ui Button component; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Replace generated theme images with new “Fake Hack” themed static images and update UI references to the new filenames from frontend/public/assets/generated (no backend image fetching).",
+      "acceptanceCriteria": [
+        "Home page hero image uses the new mascot image from frontend/public/assets/generated",
+        "Site background pattern uses the new pattern image from frontend/public/assets/generated",
+        "No image requests are routed through the backend; images are referenced as static assets",
+        "All image alt text is in English and matches the new theme"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/fakehack-mascot.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the new generated static mascot image at frontend/public/assets/generated/fakehack-mascot.dim_512x512.png and ensure it is referenced as a static asset (not via backend)."
+        },
+        {
+          "path": "frontend/public/assets/generated/fakehack-pattern.dim_2048x2048.png",
+          "operation": "create",
+          "description": "Add the new generated static seamless background pattern at frontend/public/assets/generated/fakehack-pattern.dim_2048x2048.png and ensure it is referenced as a static asset (not via backend)."
+        },
+        {
+          "path": "frontend/public/assets/generated/fun-mascot.dim_512x512.png",
+          "operation": "delete",
+          "description": "Remove the old theme mascot asset to prevent stale references after rebranding."
+        },
+        {
+          "path": "frontend/public/assets/generated/fun-pattern.dim_2048x2048.png",
+          "operation": "delete",
+          "description": "Remove the old theme pattern asset to prevent stale references after rebranding."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Update the hero image src to reference frontend/public/assets/generated/fakehack-mascot.dim_512x512.png and set English alt text matching the “Fake Hack” theme."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteLayout.tsx",
+          "operation": "modify",
+          "description": "Update the background pattern reference to use frontend/public/assets/generated/fakehack-pattern.dim_2048x2048.png as a static asset (no backend fetching)."
+        }
+      ]
+    }
+  ]
+}

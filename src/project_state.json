@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Create a fun website for a fake hack (hackathon-style) with playful UI and interactive elements.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Playful hackathon-parody mascot illustration (laptop + stickers + ‘fake hack’ vibes), flat/vector style, bold outlines (fakehack-mascot.dim_512x512.png)\n- Seamless whimsical background pattern with hackathon doodles (circuit lines, brackets, stars, confetti), light tone (fakehack-pattern.dim_2048x2048.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-playful-single-page-website-landing-experience-with-multiple-lightweight-interactive-widgets-no-auth-required-that-makes-the-site-feel-for-fun-e-g-a-delight-button-with-animations-a-random-compliment-joke-card-and-a-simple-mini-challenge",
+      "title": "Create a playful single-page website landing experience with multiple lightweight interactive widgets (no auth required) that makes the site feel “for fun” (e.g., a delight button with animations, a random compliment/joke card, and a simple mini-challenge).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-coherent-distinct-visual-theme-for-the-site-colors-typography-spacing-component-style-and-motion-and-apply-it-consistently-across-all-pages-components",
+      "title": "Implement a coherent, distinct visual theme for the site (colors, typography, spacing, component style, and motion) and apply it consistently across all pages/components.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-public-message-wall-feature-where-visitors-can-post-short-messages-and-view-the-latest-messages-messages-must-persist-in-the-motoko-canister",
+      "title": "Add a “Public Message Wall” feature where visitors can post short messages and view the latest messages; messages must persist in the Motoko canister.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-content-safety-controls-for-the-public-wall-enforce-a-maximum-message-length-and-prevent-empty-whitespace-only-submissions-on-both-frontend-and-backend",
+      "title": "Add basic content safety controls for the public wall: enforce a maximum message length and prevent empty/whitespace-only submissions on both frontend and backend.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-include-navigation-structure-suitable-for-a-small-fun-site-e-g-home-message-wall-about-using-the-existing-react-setup-without-editing-any-immutable-template-hook-component-paths",
+      "title": "Include navigation structure suitable for a small “fun” site (e.g., Home, Message Wall, About) using the existing React setup, without editing any immutable template hook/component paths.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-render-generated-static-images-from-frontend-public-assets-generated-as-part-of-the-site-theme-e-g-mascot-hero-art-and-a-background-pattern-without-fetching-images-from-the-backend",
+      "title": "Render generated static images (from frontend/public/assets/generated) as part of the site theme (e.g., mascot/hero art and a background pattern) without fetching images from the backend.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-rebrand-the-existing-site-from-fun-zone-to-a-fake-hack-hackathon-style-parody-theme-by-updating-user-facing-copy-titles-headings-taglines-descriptions-across-the-home-message-wall-about-pages-navigation-and-footer-while-keeping-the-existing-page-structure-and-functionality-intact",
+      "title": "Rebrand the existing site from “Fun Zone” to a “Fake Hack” (hackathon-style parody) theme by updating user-facing copy (titles, headings, taglines, descriptions) across the Home, Message Wall, About pages, navigation, and footer while keeping the existing page structure and functionality intact.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-home-page-content-to-feel-like-a-playful-fake-hackathon-landing-page-e-g-fake-hack-welcome-playful-fake-challenges-track-blurbs-and-a-call-to-action-to-post-on-the-wall-while-retaining-the-existing-interactive-widgets-section-and-layout-responsiveness",
+      "title": "Update the Home page content to feel like a playful fake hackathon landing page (e.g., “Fake Hack” welcome, playful fake challenges/track blurbs, and a call-to-action to post on the wall) while retaining the existing interactive widgets section and layout responsiveness.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-about-page-to-describe-what-fake-hack-is-a-playful-fictional-hackathon-style-site-and-add-a-clear-user-facing-disclaimer-that-it-is-for-fun-creativity-and-not-for-real-hacking-or-harmful-activity",
+      "title": "Update the About page to describe what “Fake Hack” is (a playful, fictional hackathon-style site), and add a clear, user-facing disclaimer that it is for fun/creativity and not for real hacking or harmful activity.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-navigation-labels-and-lightweight-branding-elements-e-g-the-nav-icon-letter-and-labels-like-message-wall-to-better-match-the-fake-hack-theme-without-changing-the-underlying-page-ids-routing-logic-home-wall-about",
+      "title": "Update navigation labels and lightweight branding elements (e.g., the nav icon letter and labels like “Message Wall”) to better match the “Fake Hack” theme, without changing the underlying page IDs/routing logic (home/wall/about).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-generated-theme-images-with-new-fake-hack-themed-generated-static-images-and-update-the-frontend-to-reference-the-new-filenames-from-assets-generated-without-fetching-images-from-the-backend",
+      "title": "Replace the current generated theme images with new “Fake Hack” themed generated static images and update the frontend to reference the new filenames from /assets/generated without fetching images from the backend.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build a fun website (general).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Pivot site concept to a “fake hack” (hackathon-style) website theme/content.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Fun interactive website with playful UI and public message wall",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

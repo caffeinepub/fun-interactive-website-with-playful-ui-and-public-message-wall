@@ -1,0 +1,17 @@
+{
+  "frontend/src/App.tsx": "Main application component managing page navigation state and rendering the appropriate page within the SiteLayout wrapper.",
+  "frontend/src/pages/HomePage.tsx": "Landing page featuring Fake Hack hero with mascot, parody challenge tracks (Imaginary AI, Fake Blockchain, Pretend IoT), three interactive widgets, and CTA encouraging Hacker Wall participation with clear parody disclaimer.",
+  "frontend/src/pages/MessageWallPage.tsx": "Hacker Wall page displaying message submission form and recent messages with tech-themed styling, monospace fonts, and green accent borders.",
+  "frontend/src/pages/AboutPage.tsx": "About page explaining Fake Hack as a parody hackathon with prominent disclaimer warning that it's for entertainment only, not real hacking, plus descriptions of the Hacker Wall and technology stack.",
+  "frontend/src/components/layout/SiteLayout.tsx": "Site-wide layout wrapper with updated background pattern reference to fakehack-pattern.dim_2048x2048.png and themed footer with hack-green accent.",
+  "frontend/src/components/layout/SiteNav.tsx": "Sticky navigation header with \"FAKE HACK\" branding, code symbol logo, and \"Hacker Wall\" label using monospace font and green/cyan gradient styling.",
+  "frontend/src/components/widgets/DelightButton.tsx": "Interactive widget that displays random encouraging phrases and tracks click count with animated feedback.",
+  "frontend/src/components/widgets/RandomCard.tsx": "Widget that displays random compliments or jokes with a flip animation when requesting new content.",
+  "frontend/src/components/widgets/MiniChallenge.tsx": "Number guessing game widget (1-10) with attempt tracking and immediate feedback on guesses.",
+  "frontend/src/components/message-wall/MessageForm.tsx": "Message submission form with hacker-themed copy, monospace font, green/cyan gradient button, and validation for the Hacker Wall.",
+  "frontend/src/hooks/useMessageWall.ts": "React Query hooks for fetching messages, getting max length, and sending messages with automatic cache invalidation.",
+  "frontend/src/lib/time.ts": "Utility function to format bigint timestamps into human-readable relative time strings (e.g., \"2 minutes ago\").",
+  "frontend/src/index.css": "Global styles with OKLCH color system featuring tech/hacker aesthetic colors (green, cyan, purple) for both light and dark modes, plus monospace font and glitch animation utilities.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with hack-green, hack-cyan, and hack-purple color tokens, glow shadow effects, and monospace font family for the hacker theme.",
+  "frontend/index.html": "HTML entry point with updated title and metadata reflecting the \"Fake Hack\" hackathon parody theme."
+}
